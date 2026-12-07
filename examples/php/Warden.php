@@ -15,7 +15,7 @@ declare(strict_types=1);
 
 namespace Warden;
 
-const SDK_VERSION = '1.1.0';
+const SDK_VERSION = '1.2.0';
 
 class WardenException extends \Exception
 {
@@ -82,7 +82,7 @@ final class Client
         private string $appId,
         string $publicKeyHex,
         private string $version = '1.0',
-        private string $apiUrl = 'http://localhost:3000/api/v1',
+        private string $apiUrl = 'https://wardenauth.dev/api/v1',
     ) {
         $key = ctype_xdigit($publicKeyHex) && strlen($publicKeyHex) === 64 ? hex2bin($publicKeyHex) : false;
         if ($key === false) {
@@ -340,6 +340,19 @@ final class Client
     public function ban(string $reason = ''): void
     {
         $this->request('ban', ['reason' => $reason]);
+    }
+
+    /**
+     * Report tampering your program detected. $kind is "debugger", "tool", "hook" or "modified";
+     * $detail names what was found (e.g. "x64dbg.exe"). Follow the returned action: "continue",
+     * "refuse" (stop, and show message) or "banned", following the app's tamper setting.
+     *
+     * @return array{action: string, message: string}
+     */
+    public function tamper(string $kind, string $detail = ''): array
+    {
+        $data = $this->request('tamper', ['kind' => $kind, 'detail' => $detail, 'hwid' => $this->hwid]);
+        return ['action' => (string) (($data['action'] ?? '') ?: 'continue'), 'message' => (string) ($data['message'] ?? '')];
     }
 
     /** @return string[] */

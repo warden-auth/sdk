@@ -77,6 +77,9 @@ func main() {
 	must(err)
 	step(14, stats.NumKeys >= 1, "fetch stats")
 	step(15, !app.CheckBlacklist(), "check blacklist")
+	action, _, err := app.Tamper("hook", "smoke")
+	must(err)
+	step(16, action == "continue", "tamper")
 
 	other, err := warden.New(appID, publicKey, "1.0", apiURL)
 	must(err)

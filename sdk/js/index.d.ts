@@ -72,6 +72,8 @@ export declare class Warden {
   fileInfo(fileId: string): Promise<{ name: string; size: number; sha256: string; version: string; release: string | null; notes: string | null }>
   webhook(webId: string, params?: string, body?: string, contentType?: string): Promise<string>
   log(message: string): Promise<void>
+  /** Report tampering your program detected. Follow `action`: "continue", "refuse" (stop, show `message`) or "banned". */
+  tamper(kind: "debugger" | "tool" | "hook" | "modified", detail?: string): Promise<{ action: "continue" | "refuse" | "banned"; message: string }>
   ban(reason?: string): Promise<void>
   fetchOnline(): Promise<string[]>
   fetchStats(): Promise<AppInfo>

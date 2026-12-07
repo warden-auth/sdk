@@ -73,6 +73,13 @@ namespace Warden
         public string Notes { get; set; }
     }
 
+    public sealed class TamperResult
+    {
+        /// <summary>"continue", "refuse" or "banned".</summary>
+        public string Action { get; set; }
+        public string Message { get; set; }
+    }
+
     public sealed class ChatMessage
     {
         public string Author { get; set; }
@@ -97,7 +104,7 @@ namespace Warden
         /// <summary>Extra HTTP headers sent with every request.</summary>
         public IDictionary<string, string> Headers { get; } = new Dictionary<string, string>();
 
-        public WardenClient(string appId, string publicKey, string version = "1.0", string apiUrl = "http://localhost:3000/api/v1")
+        public WardenClient(string appId, string publicKey, string version = "1.0", string apiUrl = "https://wardenauth.dev/api/v1")
         {
             _appId = appId;
             _version = version;
@@ -292,6 +299,18 @@ namespace Warden
 
         public async Task BanAsync(string reason = "") =>
             await RequestAsync("ban", P("reason", reason)).ConfigureAwait(false);
+
+        /// <summary>
+        /// Report tampering your program detected. kind: "debugger", "tool", "hook" or "modified";
+        /// detail names what was found (e.g. "x64dbg.exe"). Follow the returned Action: "continue",
+        /// "refuse" (stop, and show Message) or "banned", following the app's tamper setting.
+        /// </summary>
+        public async Task<TamperResult> TamperAsync(string kind, string detail = "")
+        {
+            var data = await RequestAsync("tamper", P("kind", kind, "detail", detail, "hwid", Hwid)).ConfigureAwait(false);
+            var action = data.GetString("action");
+            return new TamperResult { Action = string.IsNullOrEmpty(action) ? "continue" : action, Message = data.GetString("message") ?? "" };
+        }
 
         public async Task<List<string>> FetchOnlineAsync()
         {

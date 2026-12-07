@@ -1,3 +1,8 @@
+<!--
+  Template for github.com/warden-auth/sdk's README. npm run sdk:publish fills in the {{…}}
+  sections from lib/sdk-languages.ts and lib/sdk-versions.ts, so install commands, quick starts,
+  method names and versions always match what the dashboard shows. Edit the prose here.
+-->
 <div align="center">
 
 <a href="https://wardenauth.dev"><img src=".github/logo.svg" width="88" alt="Warden logo"></a>
@@ -101,12 +106,12 @@ Every response is checked by the SDK before your code sees it. If a check fails,
 Pick your language. Each SDK is a single file or package with no third-party dependencies (Rust needs four crates because its standard library has no HTTP or Ed25519).
 
 <details>
-<summary><b>Python</b> &nbsp;<code>warden-auth 1.1.0</code></summary>
+<summary><b>Python</b> &nbsp;<code>warden-auth 1.2.0</code></summary>
 
 **Install**
 
 ```bash
-pip install https://wardenauth.dev/packages/python/warden_auth-1.1.0-py3-none-any.whl
+pip install https://wardenauth.dev/packages/python/warden_auth-1.2.0-py3-none-any.whl
 ```
 
 Python 3.9+. No other dependencies. Add the same URL to requirements.txt to pin it.
@@ -133,7 +138,7 @@ print(f"Welcome {user.username}!")
 </details>
 
 <details>
-<summary><b>C#</b> &nbsp;<code>Warden.Client 1.1.0</code></summary>
+<summary><b>C#</b> &nbsp;<code>Warden.Client 1.2.0</code></summary>
 
 **Install**
 
@@ -166,7 +171,7 @@ Console.WriteLine($"Welcome {user.Username}!");
 </details>
 
 <details>
-<summary><b>WPF</b> &nbsp;<code>Warden.Client 1.1.0</code></summary>
+<summary><b>WPF</b> &nbsp;<code>Warden.Client 1.2.0</code></summary>
 
 **Install**
 
@@ -211,13 +216,13 @@ public partial class MainWindow : Window
 </details>
 
 <details>
-<summary><b>VB.NET</b> &nbsp;<code>Warden.Client 1.1.0</code></summary>
+<summary><b>VB.NET</b> &nbsp;<code>Warden.Client 1.2.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o Warden/WardenClient.cs --create-dirs https://wardenauth.dev/packages/csharp/1.1.0/WardenClient.cs
-curl -o Warden/Warden.csproj https://wardenauth.dev/packages/csharp/1.1.0/Warden.csproj
+curl -o Warden/WardenClient.cs --create-dirs https://wardenauth.dev/packages/csharp/1.2.0/WardenClient.cs
+curl -o Warden/Warden.csproj https://wardenauth.dev/packages/csharp/1.2.0/Warden.csproj
 dotnet add reference Warden/Warden.csproj
 ```
 
@@ -247,12 +252,12 @@ End Module
 </details>
 
 <details>
-<summary><b>Unity</b> &nbsp;<code>Warden.Client 1.1.0</code></summary>
+<summary><b>Unity</b> &nbsp;<code>Warden.Client 1.2.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o Assets/Warden/WardenClient.cs --create-dirs https://wardenauth.dev/packages/csharp/1.1.0/WardenClient.cs
+curl -o Assets/Warden/WardenClient.cs --create-dirs https://wardenauth.dev/packages/csharp/1.2.0/WardenClient.cs
 ```
 
 Run in your Unity project folder (Unity 2021.3+). The HWID comes from SystemInfo.deviceUniqueIdentifier.
@@ -294,12 +299,12 @@ public class WardenLogin : MonoBehaviour
 </details>
 
 <details>
-<summary><b>Java</b> &nbsp;<code>v1.1.0</code></summary>
+<summary><b>Java</b> &nbsp;<code>v1.2.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o src/main/java/warden/Warden.java --create-dirs https://wardenauth.dev/packages/java/1.1.0/Warden.java
+curl -o src/main/java/warden/Warden.java --create-dirs https://wardenauth.dev/packages/java/1.2.0/Warden.java
 ```
 
 Java 17+. A single file with no dependencies: put it in your source tree as package warden.
@@ -330,12 +335,12 @@ public class Main {
 </details>
 
 <details>
-<summary><b>Go</b> &nbsp;<code>v1.4.0</code></summary>
+<summary><b>Go</b> &nbsp;<code>v1.4.1</code></summary>
 
 **Install**
 
 ```bash
-curl -o warden/warden.go --create-dirs https://wardenauth.dev/packages/go/1.4.0/warden.go
+curl -o warden/warden.go --create-dirs https://wardenauth.dev/packages/go/1.4.1/warden.go
 ```
 
 Go 1.21+, standard library only. Run it in your module folder, then import it as <module>/warden (the module name is in go.mod).
@@ -381,12 +386,12 @@ func main() {
 </details>
 
 <details>
-<summary><b>Rust</b> &nbsp;<code>v1.2.0</code></summary>
+<summary><b>Rust</b> &nbsp;<code>v1.3.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o src/warden.rs https://wardenauth.dev/packages/rust/1.2.0/warden.rs
+curl -o src/warden.rs https://wardenauth.dev/packages/rust/1.3.0/warden.rs
 cargo add ureq@3 serde_json ed25519-dalek@2 sha2@0.10
 ```
 
@@ -420,12 +425,12 @@ fn main() -> Result<(), warden::WardenError> {
 </details>
 
 <details>
-<summary><b>PHP</b> &nbsp;<code>v1.1.0</code></summary>
+<summary><b>PHP</b> &nbsp;<code>v1.2.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o Warden.php https://wardenauth.dev/packages/php/1.1.0/Warden.php
+curl -o Warden.php https://wardenauth.dev/packages/php/1.2.0/Warden.php
 ```
 
 PHP 8.1+, no extensions required. HTTPS API URLs need ext-openssl or ext-curl enabled.
@@ -457,12 +462,12 @@ try {
 </details>
 
 <details>
-<summary><b>Ruby</b> &nbsp;<code>v1.1.0</code></summary>
+<summary><b>Ruby</b> &nbsp;<code>v1.2.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o warden_auth.rb https://wardenauth.dev/packages/ruby/1.1.0/warden_auth.rb
+curl -o warden_auth.rb https://wardenauth.dev/packages/ruby/1.2.0/warden_auth.rb
 ```
 
 Ruby 3.0+, standard library only. The module is WardenAuth, so it won't clash with the warden Rack gem.
@@ -490,12 +495,12 @@ puts "Welcome #{user.username}!"
 </details>
 
 <details>
-<summary><b>Perl</b> &nbsp;<code>v1.1.0</code></summary>
+<summary><b>Perl</b> &nbsp;<code>v1.2.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o WardenAuth.pm https://wardenauth.dev/packages/perl/1.1.0/WardenAuth.pm
+curl -o WardenAuth.pm https://wardenauth.dev/packages/perl/1.2.0/WardenAuth.pm
 cpanm CryptX IO::Socket::SSL
 ```
 
@@ -528,12 +533,12 @@ print "Welcome $user->{username}!\n";
 </details>
 
 <details>
-<summary><b>Lua</b> &nbsp;<code>v1.1.0</code></summary>
+<summary><b>Lua</b> &nbsp;<code>v1.2.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o warden.lua https://wardenauth.dev/packages/lua/1.1.0/warden.lua
+curl -o warden.lua https://wardenauth.dev/packages/lua/1.2.0/warden.lua
 ```
 
 Lua 5.3 or 5.4, no rocks needed. Uses LuaSocket if installed, otherwise the curl command; hosts with their own HTTP can pass an http function.
@@ -561,12 +566,12 @@ print("Welcome " .. user.username .. "!")
 </details>
 
 <details>
-<summary><b>JavaScript</b> &nbsp;<code>warden-auth 1.1.0</code></summary>
+<summary><b>JavaScript</b> &nbsp;<code>warden-auth 1.2.0</code></summary>
 
 **Install**
 
 ```bash
-npm install https://wardenauth.dev/packages/npm/warden-auth-1.1.0.tgz
+npm install https://wardenauth.dev/packages/npm/warden-auth-1.2.0.tgz
 ```
 
 Node 20+ or any modern browser. No other dependencies.
@@ -593,12 +598,12 @@ console.log(`Welcome ${user.username}!`)
 </details>
 
 <details>
-<summary><b>TypeScript</b> &nbsp;<code>warden-auth 1.1.0</code></summary>
+<summary><b>TypeScript</b> &nbsp;<code>warden-auth 1.2.0</code></summary>
 
 **Install**
 
 ```bash
-npm install https://wardenauth.dev/packages/npm/warden-auth-1.1.0.tgz
+npm install https://wardenauth.dev/packages/npm/warden-auth-1.2.0.tgz
 ```
 
 Same package as JavaScript. Types are included, no @types package needed.
@@ -625,12 +630,12 @@ console.log(`Welcome ${user.username}!`)
 </details>
 
 <details>
-<summary><b>React</b> &nbsp;<code>warden-auth 1.1.0</code></summary>
+<summary><b>React</b> &nbsp;<code>warden-auth 1.2.0</code></summary>
 
 **Install**
 
 ```bash
-npm install https://wardenauth.dev/packages/npm/warden-auth-1.1.0.tgz
+npm install https://wardenauth.dev/packages/npm/warden-auth-1.2.0.tgz
 ```
 
 In the browser the HWID is a random ID kept in localStorage, so locking is per browser profile.
@@ -665,12 +670,12 @@ export default function App() {
 </details>
 
 <details>
-<summary><b>Vue</b> &nbsp;<code>warden-auth 1.1.0</code></summary>
+<summary><b>Vue</b> &nbsp;<code>warden-auth 1.2.0</code></summary>
 
 **Install**
 
 ```bash
-npm install https://wardenauth.dev/packages/npm/warden-auth-1.1.0.tgz
+npm install https://wardenauth.dev/packages/npm/warden-auth-1.2.0.tgz
 ```
 
 In the browser the HWID is a random ID kept in localStorage, so locking is per browser profile.
@@ -703,12 +708,12 @@ async function signIn(key) {
 </details>
 
 <details>
-<summary><b>C++</b> &nbsp;<code>v1.1.0</code></summary>
+<summary><b>C++</b> &nbsp;<code>v1.2.0</code></summary>
 
 **Install**
 
 ```bash
-curl -o warden.hpp https://wardenauth.dev/packages/cpp/1.1.0/warden.hpp
+curl -o warden.hpp https://wardenauth.dev/packages/cpp/1.2.0/warden.hpp
 ```
 
 One header, C++17. No dependencies on Windows (Visual Studio links the system libraries itself; MinGW: -lwinhttp -lbcrypt). Linux/macOS: -lcurl.
@@ -774,6 +779,7 @@ Every SDK has the same methods. Names follow each language's style:
 | `webhook` | Call one of your webhooks through the server. |
 | `log` | Send a log line to your dashboard. |
 | `ban` | Ban the current user (e.g. after detecting a debugger). |
+| `tamper` | Report a debugger, cracking tool, hook or modified client; follow the action Warden returns. |
 | `fetch_online` | Usernames with a logged-in session. |
 | `fetch_stats` | User, online and key counts. |
 | `chat_get` | The last 50 messages in a channel. |
@@ -927,17 +933,17 @@ Coming from KeyAuth? The common seller API calls use the same names, and the [mi
 
 | SDK | Version | Languages | Get it |
 | --- | --- | --- | --- |
-| Python · `warden-auth` | `1.1.0` | Python | [Download](https://wardenauth.dev/packages/python/warden_auth-1.1.0-py3-none-any.whl) |
-| C# · `Warden.Client` | `1.1.0` | C#, WPF, VB.NET, Unity | [NuGet feed](https://wardenauth.dev/packages/nuget/index.json) |
-| JavaScript · `warden-auth` | `1.1.0` | JavaScript, TypeScript, React, Vue | [Download](https://wardenauth.dev/packages/npm/warden-auth-1.1.0.tgz) |
-| Java | `1.1.0` | Java | [Download](https://wardenauth.dev/packages/java/1.1.0/Warden.java) |
-| Go | `1.4.0` | Go | [Download](https://wardenauth.dev/packages/go/1.4.0/warden.go) |
-| Rust | `1.2.0` | Rust | [Download](https://wardenauth.dev/packages/rust/1.2.0/warden.rs) |
-| PHP | `1.1.0` | PHP | [Download](https://wardenauth.dev/packages/php/1.1.0/Warden.php) |
-| Ruby | `1.1.0` | Ruby | [Download](https://wardenauth.dev/packages/ruby/1.1.0/warden_auth.rb) |
-| Perl | `1.1.0` | Perl | [Download](https://wardenauth.dev/packages/perl/1.1.0/WardenAuth.pm) |
-| Lua | `1.1.0` | Lua | [Download](https://wardenauth.dev/packages/lua/1.1.0/warden.lua) |
-| C++ | `1.1.0` | C++ | [Download](https://wardenauth.dev/packages/cpp/1.1.0/warden.hpp) |
+| Python · `warden-auth` | `1.2.0` | Python | [Download](https://wardenauth.dev/packages/python/warden_auth-1.2.0-py3-none-any.whl) |
+| C# · `Warden.Client` | `1.2.0` | C#, WPF, VB.NET, Unity | [NuGet feed](https://wardenauth.dev/packages/nuget/index.json) |
+| JavaScript · `warden-auth` | `1.2.0` | JavaScript, TypeScript, React, Vue | [Download](https://wardenauth.dev/packages/npm/warden-auth-1.2.0.tgz) |
+| Java | `1.2.0` | Java | [Download](https://wardenauth.dev/packages/java/1.2.0/Warden.java) |
+| Go | `1.4.1` | Go | [Download](https://wardenauth.dev/packages/go/1.4.1/warden.go) |
+| Rust | `1.3.0` | Rust | [Download](https://wardenauth.dev/packages/rust/1.3.0/warden.rs) |
+| PHP | `1.2.0` | PHP | [Download](https://wardenauth.dev/packages/php/1.2.0/Warden.php) |
+| Ruby | `1.2.0` | Ruby | [Download](https://wardenauth.dev/packages/ruby/1.2.0/warden_auth.rb) |
+| Perl | `1.2.0` | Perl | [Download](https://wardenauth.dev/packages/perl/1.2.0/WardenAuth.pm) |
+| Lua | `1.2.0` | Lua | [Download](https://wardenauth.dev/packages/lua/1.2.0/warden.lua) |
+| C++ | `1.2.0` | C++ | [Download](https://wardenauth.dev/packages/cpp/1.2.0/warden.hpp) |
 
 Released versions never change, and old ones stay downloadable. See the [changelog](https://wardenauth.dev/changelog).
 

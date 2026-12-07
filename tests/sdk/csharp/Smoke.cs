@@ -52,6 +52,7 @@ internal static class Smoke
             Step(13, (await app.FetchOnlineAsync()).Contains(key + "-" + tag), "fetch online");
             Step(14, (await app.FetchStatsAsync()).NumKeys >= 1, "fetch stats");
             Step(15, !(await app.CheckBlacklistAsync()), "check blacklist");
+            Step(16, (await app.TamperAsync("hook", "smoke")).Action == "continue", "tamper");
 
             using (var other = new WardenClient(appId, publicKey, "1.0", apiUrl) { Hwid = "smoke-hwid-" + tag + "-b" })
             {

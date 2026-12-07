@@ -50,6 +50,8 @@ int main() {
     step(13, listed, "fetch_online");
     step(14, app.fetch_stats().success && app.app_info.num_keys >= 1, app.last_error);
     step(15, !app.check_blacklist(), "check_blacklist");
+    const auto tampered = app.tamper("hook", "smoke");
+    step(16, tampered.success && tampered.data["action"].as_string() == "continue", app.last_error);
 
     warden::Client other(app_id, public_key, "1.0", api_url);
     other.hwid = "smoke-hwid-machine-b";

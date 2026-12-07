@@ -39,6 +39,7 @@ step(12, true, "log")
 step(13, (await app.fetchOnline()).includes(key), "fetchOnline")
 step(14, (await app.fetchStats()).numKeys >= 1, "fetchStats")
 step(15, (await app.checkBlacklist()) === false, "checkBlacklist")
+step(16, (await app.tamper("hook", "smoke")).action === "continue", "tamper")
 
 const other = new Warden({ ...cfg, publicKey: env.WARDEN_PUBLIC_KEY })
 other.hwid = "smoke-hwid-machine-b"

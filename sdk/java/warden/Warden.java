@@ -34,7 +34,7 @@ import java.util.Map;
 import java.util.Objects;
 
 public final class Warden {
-    public static final String SDK_VERSION = "1.1.0";
+    public static final String SDK_VERSION = "1.2.0";
     private static final long MAX_CLOCK_SKEW = 300; // seconds
     // DER prefix that wraps a raw 32-byte Ed25519 key into an X.509 SubjectPublicKeyInfo.
     private static final byte[] ED25519_SPKI_PREFIX = HexFormat.of().parseHex("302a300506032b6570032100");
@@ -65,6 +65,9 @@ public final class Warden {
 
     /** A file's details. release and notes are the dashboard release label and notes, or null. */
     public record FileInfo(String name, long size, String sha256, String version, String release, String notes) {}
+
+    /** action is "continue", "refuse" or "banned". */
+    public record TamperResult(String action, String message) {}
 
     public record ChatMessage(String author, String message, long timestamp) {}
 
@@ -104,7 +107,7 @@ public final class Warden {
     }
 
     public Warden(String appId, String publicKeyHex) throws WardenException {
-        this(appId, publicKeyHex, "1.0", "http://localhost:3000/api/v1");
+        this(appId, publicKeyHex, "1.0", "https://wardenauth.dev/api/v1");
     }
 
     public String getSessionId() { return sessionId; }
@@ -324,6 +327,17 @@ public final class Warden {
 
     public void ban(String reason) throws WardenException {
         request("ban", "reason", reason);
+    }
+
+    /**
+     * Report tampering your program detected. kind: "debugger", "tool", "hook" or "modified";
+     * detail names what was found (e.g. "x64dbg.exe"). Follow the returned action: "continue",
+     * "refuse" (stop, and show message) or "banned", following the app's tamper setting.
+     */
+    public TamperResult tamper(String kind, String detail) throws WardenException {
+        Map<String, Object> data = request("tamper", "kind", kind, "detail", detail == null ? "" : detail, "hwid", hwid);
+        String action = str(data, "action");
+        return new TamperResult(action == null || action.isEmpty() ? "continue" : action, str(data, "message") == null ? "" : str(data, "message"));
     }
 
     public List<String> fetchOnline() throws WardenException {

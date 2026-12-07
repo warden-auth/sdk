@@ -40,6 +40,7 @@ public class Smoke {
         step(13, app.fetchOnline().contains(key), "fetchOnline");
         step(14, app.fetchStats().numKeys() >= 1, "fetchStats");
         step(15, !app.checkBlacklist(), "checkBlacklist");
+        step(16, app.tamper("hook", "smoke").action().equals("continue"), "tamper");
 
         Warden other = new Warden(appId, publicKey, "1.0", apiUrl);
         other.hwid = "smoke-hwid-machine-b";

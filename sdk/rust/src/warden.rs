@@ -25,7 +25,10 @@ use ed25519_dalek::{Signature, Verifier, VerifyingKey};
 use serde_json::{Map, Value};
 use sha2::{Digest, Sha256};
 
-pub const SDK_VERSION: &str = "1.2.0";
+pub const SDK_VERSION: &str = "1.3.0";
+
+/// Used when `Warden::new` is given an empty API URL.
+pub const DEFAULT_API_URL: &str = "https://wardenauth.dev/api/v1";
 const MAX_CLOCK_SKEW: i64 = 300; // seconds
 
 /// Every failure. `response` holds the server's reply when it rejected the request.
@@ -85,6 +88,13 @@ pub struct FileInfo {
     pub version: String,
     pub release: String,
     pub notes: String,
+}
+
+/// What to do after `tamper`: `action` is "continue", "refuse" or "banned".
+#[derive(Debug, Clone, Default)]
+pub struct TamperResult {
+    pub action: String,
+    pub message: String,
 }
 
 #[derive(Debug, Clone, Default)]
@@ -161,7 +171,7 @@ impl Warden {
         Ok(Self {
             app_id: app_id.to_string(),
             version: version.to_string(),
-            api_url: api_url.trim_end_matches('/').to_string(),
+            api_url: if api_url.is_empty() { DEFAULT_API_URL } else { api_url }.trim_end_matches('/').to_string(),
             public_key,
             agent: ureq::Agent::config_builder()
                 .timeout_global(Some(Duration::from_secs(15)))
@@ -373,6 +383,15 @@ impl Warden {
 
     pub fn ban(&self, reason: &str) -> Result<()> {
         self.request("ban", &[("reason", reason)]).map(|_| ())
+    }
+
+    /// Report tampering your program detected. `kind` is "debugger", "tool", "hook" or "modified";
+    /// `detail` names what was found (e.g. "x64dbg.exe"). Follow the returned `action`: "continue",
+    /// "refuse" (stop, and show `message`) or "banned", following the app's tamper setting.
+    pub fn tamper(&self, kind: &str, detail: &str) -> Result<TamperResult> {
+        let data = self.request("tamper", &[("kind", kind), ("detail", detail), ("hwid", self.hwid.as_str())])?;
+        let action = s(&data, "action");
+        Ok(TamperResult { action: if action.is_empty() { "continue".to_string() } else { action }, message: s(&data, "message") })
     }
 
     pub fn fetch_online(&self) -> Result<Vec<String>> {

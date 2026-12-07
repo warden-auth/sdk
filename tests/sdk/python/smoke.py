@@ -41,6 +41,7 @@ step(12, True, "log")
 step(13, key in app.fetch_online(), "fetch_online")
 step(14, app.fetch_stats()["numKeys"] >= 1, "fetch_stats")
 step(15, app.check_blacklist() is False, "check_blacklist")
+step(16, app.tamper("hook", "smoke")[0] == "continue", "tamper")
 
 other = Warden(public_key=env["WARDEN_PUBLIC_KEY"], **cfg)
 other.hwid = "smoke-hwid-machine-b"

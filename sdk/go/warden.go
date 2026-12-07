@@ -34,7 +34,10 @@ import (
 )
 
 // SDKVersion is the version of this SDK file.
-const SDKVersion = "1.4.0"
+const SDKVersion = "1.4.1"
+
+// DefaultAPIURL is used when New is given an empty API URL.
+const DefaultAPIURL = "https://wardenauth.dev/api/v1"
 
 const maxClockSkew = 300 // seconds
 
@@ -116,8 +119,12 @@ type Client struct {
 	http      *http.Client
 }
 
-// New creates a client. publicKey is the hex Ed25519 key from the dashboard.
+// New creates a client. publicKey is the hex Ed25519 key from the dashboard. An empty apiURL
+// means DefaultAPIURL.
 func New(appID, publicKey, version, apiURL string) (*Client, error) {
+	if apiURL == "" {
+		apiURL = DefaultAPIURL
+	}
 	key, err := hex.DecodeString(publicKey)
 	if err != nil || len(key) != ed25519.PublicKeySize {
 		return nil, fail("Invalid public key. Copy it from the Warden dashboard.")

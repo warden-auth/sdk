@@ -44,6 +44,7 @@ for _, name in ipairs(app:fetch_online()) do listed = listed or name == key end
 step(13, listed, "fetch_online")
 step(14, app:fetch_stats().num_keys >= 1, "fetch_stats")
 step(15, app:check_blacklist() == false, "check_blacklist")
+step(16, app:tamper("hook", "smoke").action == "continue", "tamper")
 
 local other = client(os.getenv("WARDEN_PUBLIC_KEY"))
 other.hwid = "smoke-hwid-machine-b"

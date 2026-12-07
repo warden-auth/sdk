@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 # Distinct from the unrelated "warden" package on PyPI, which would otherwise shadow this one.
 name = "warden-auth"
-version = "1.1.0"
+version = "1.2.0"
 description = "Client SDK for the Warden licensing and authentication platform."
 readme = "README.md"
 requires-python = ">=3.9"

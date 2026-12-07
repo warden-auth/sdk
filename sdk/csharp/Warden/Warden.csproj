@@ -8,7 +8,7 @@
     <LangVersion>7.3</LangVersion>
     <RootNamespace>Warden</RootNamespace>
     <PackageId>Warden.Client</PackageId>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Description>Client SDK for the Warden licensing and authentication platform. No dependencies.</Description>
   </PropertyGroup>
   <ItemGroup>

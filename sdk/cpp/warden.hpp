@@ -54,7 +54,7 @@
 
 namespace warden {
 
-inline constexpr const char* kSdkVersion = "1.1.0";
+inline constexpr const char* kSdkVersion = "1.2.0";
 
 // ============================================================================================
 // JSON
@@ -981,7 +981,7 @@ struct Response {
 class Client {
 public:
     Client(std::string app_id, std::string public_key_hex, std::string version = "1.0",
-           std::string api_url = "http://localhost:3000/api/v1")
+           std::string api_url = "https://wardenauth.dev/api/v1")
         : hwid(machine_hwid()), app_id_(std::move(app_id)), version_(std::move(version)), api_url_(std::move(api_url)) {
         while (!api_url_.empty() && api_url_.back() == '/') api_url_.pop_back();
         auto key = detail::from_hex(public_key_hex);
@@ -1058,6 +1058,13 @@ public:
     }
 
     Response ban(const std::string& reason = "") { return request("ban", {{"reason", reason}}); }
+
+    // Report tampering your program detected. kind: "debugger", "tool", "hook" or "modified"; detail
+    // names what was found (e.g. "x64dbg.exe"). On success, res.data["action"] is "continue",
+    // "refuse" (stop, and show res.data["message"]) or "banned", per the app's tamper setting.
+    Response tamper(const std::string& kind, const std::string& detail = "") {
+        return request("tamper", {{"kind", kind}, {"detail", detail}, {"hwid", hwid}});
+    }
 
     std::vector<std::string> fetch_online() {
         std::vector<std::string> names;

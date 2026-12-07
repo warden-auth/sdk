@@ -9,8 +9,9 @@ Cross-language SDK smoke test. Every SDK must pass the same scenario against a r
    6. check() is true                                      13. fetch_online() lists this user
    7. same key on another HWID is refused                  14. fetch_stats() counts at least one key
    8. logout() ends the session                            15. check_blacklist() is false
+                                                           16. tamper("hook") answers "continue"
 
-Steps 9-15 run between 6 and 7. Each language has a program in tests/sdk/<lang>/ that reads its
+Steps 9-16 run between 6 and 7. Each language has a program in tests/sdk/<lang>/ that reads its
 inputs from the environment (WARDEN_APP_ID, WARDEN_PUBLIC_KEY, WARDEN_API_URL, WARDEN_KEY,
 WARDEN_FILE_ID, WARDEN_FILE_HEX, WARDEN_CHAT_TAG) and prints "SMOKE OK" when all steps pass. A fresh application is created per language (so per-IP rate limits never overlap)
 and deleted afterwards.
@@ -98,6 +99,7 @@ LANGS: dict[str, tuple[str, list[list[str]], Path, list[str]]] = {
 
 def create_app(tag: str, suffixes: list[str] | None = None) -> dict:
     owner = e2e.rest("GET", "profiles", {"select": "id", "order": "created_at", "limit": "1"})[0]["id"]
+    e2e.use_seller_plan(owner)
     priv = Ed25519PrivateKey.generate()
     public_hex = priv.public_key().public_bytes(serialization.Encoding.Raw, serialization.PublicFormat.Raw).hex()
     der = priv.private_bytes(serialization.Encoding.DER, serialization.PrivateFormat.PKCS8, serialization.NoEncryption())
@@ -185,7 +187,10 @@ def main() -> int:
         print(f"Unknown language(s): {', '.join(unknown)}. Known: {', '.join(LANGS)}")
         return 2
 
-    results = {lang: run_lang(lang) for lang in langs}
+    try:
+        results = {lang: run_lang(lang) for lang in langs}
+    finally:
+        e2e.restore_plans()
     width = max(map(len, results))
     for lang, result in results.items():
         colour = e2e.GREEN if result == "PASS" else (e2e.DIM if result.startswith("SKIPPED") else e2e.RED)

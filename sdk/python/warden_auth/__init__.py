@@ -213,7 +213,7 @@ class Warden:
         app_id: str,
         public_key: str,
         version: str = "1.0",
-        api_url: str = "http://localhost:3000/api/v1",
+        api_url: str = "https://wardenauth.dev/api/v1",
         timeout: float = 15.0,
     ):
         self.app_id = app_id
@@ -359,6 +359,13 @@ class Warden:
 
     def ban(self, reason: str = "") -> None:
         self._request("ban", reason=reason)
+
+    def tamper(self, kind: str, detail: str = "") -> tuple[str, str]:
+        """Report tampering your program detected. kind is "debugger", "tool", "hook" or "modified";
+        detail names what was found (e.g. "x64dbg.exe"). Returns (action, message): "continue",
+        "refuse" (stop, and show message) or "banned", following the app's tamper setting."""
+        data = self._request("tamper", kind=kind, detail=detail, hwid=self.hwid)
+        return data.get("action") or "continue", data.get("message") or ""
 
     def fetch_online(self) -> list[str]:
         return [u["credential"] for u in self._request("fetchonline")["users"]]

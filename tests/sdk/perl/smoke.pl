@@ -37,6 +37,7 @@ step(12, 1, 'log');
 step(13, scalar(grep { $_ eq $key } @{ $app->fetch_online }), 'fetch_online');
 step(14, $app->fetch_stats->{num_keys} >= 1, 'fetch_stats');
 step(15, !$app->check_blacklist, 'check_blacklist');
+step(16, $app->tamper('hook', 'smoke')->{action} eq 'continue', 'tamper');
 
 my $other = WardenAuth->new(%cfg, public_key => $ENV{WARDEN_PUBLIC_KEY});
 $other->hwid('smoke-hwid-machine-b');

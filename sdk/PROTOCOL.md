@@ -93,6 +93,7 @@ Every desktop SDK produces the same HWID on the same machine. SDKs must let call
 | `webhook` | `webid`, `params`?, `body`?, `conttype`? | S | `response` (the target's body) |
 | `log` | `message`, `pcuser`? | S | |
 | `ban` | `reason`? | A | |
+| `tamper` | `kind` (`debugger`, `tool`, `hook` or `modified`), `detail`?, `hwid`? | S | `action` (`continue`, `refuse` or `banned`) and `message` |
 | `fetchonline` | | S | `users`: `[{credential}]` |
 | `fetchstats` | | S | `appinfo` |
 | `chatget` | `channel` | A | `messages`: `[{author, message, timestamp}]` (last 50, oldest first) |
@@ -108,7 +109,7 @@ If Warden has suspended the application, every request (any `type`) gets a signe
 
 ## 7. SDK conventions
 
-- **Method names** follow the language's style but map one-to-one to actions: `init`, `login`, `register` (`register_user` in C++, where `register` is reserved), `license`, `upgrade`, `check`, `check_blacklist`, `var`, `get_var`, `set_var`, `file`, `webhook`, `log`, `ban`, `fetch_online`, `fetch_stats`, `chat_get`, `chat_send`, `logout`. C# appends `Async`; JS/TS/Java/PHP use camelCase.
+- **Method names** follow the language's style but map one-to-one to actions: `init`, `login`, `register` (`register_user` in C++, where `register` is reserved), `license`, `upgrade`, `check`, `check_blacklist`, `var`, `get_var`, `set_var`, `file`, `webhook`, `log`, `ban`, `tamper`, `fetch_online`, `fetch_stats`, `chat_get`, `chat_send`, `logout`. C# appends `Async`; JS/TS/Java/PHP use camelCase.
 - `init` sends `hash` = SHA-256 (hex) of the running executable or entry script, when the SDK can find it.
 - After `login`/`register`/`license`, keep the parsed `info` as the SDK's user; after `init`/`fetch_stats`, keep `appinfo`; `logout` clears the session and user.
 - `check` and `check_blacklist` return booleans and never throw.

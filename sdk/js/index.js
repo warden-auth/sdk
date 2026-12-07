@@ -231,7 +231,7 @@ export class Warden {
   /**
    * @param {{ appId: string, publicKey: string, version?: string, apiUrl?: string, timeoutMs?: number }} options
    */
-  constructor({ appId, publicKey, version = "1.0", apiUrl = "http://localhost:3000/api/v1", timeoutMs = 15000 }) {
+  constructor({ appId, publicKey, version = "1.0", apiUrl = "https://wardenauth.dev/api/v1", timeoutMs = 15000 }) {
     this.appId = appId
     this.version = version
     this.apiUrl = apiUrl.replace(/\/+$/, "")
@@ -391,6 +391,17 @@ export class Warden {
 
   async ban(reason = "") {
     await this._request("ban", { reason })
+  }
+
+  /**
+   * Report tampering your program detected. kind: "debugger", "tool", "hook" or "modified";
+   * detail names what was found (e.g. "x64dbg.exe"). Resolves to { action, message }, where action
+   * is "continue", "refuse" (stop, and show message) or "banned", following the app's tamper setting.
+   */
+  async tamper(kind, detail = "") {
+    this.hwid ??= await getHwid()
+    const data = await this._request("tamper", { kind, detail, hwid: this.hwid })
+    return { action: data.action || "continue", message: data.message || "" }
   }
 
   async fetchOnline() {

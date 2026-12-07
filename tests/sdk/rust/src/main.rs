@@ -38,6 +38,7 @@ fn main() -> Result<(), warden::WardenError> {
     step(13, app.fetch_online()?.contains(&key), "fetch_online");
     step(14, app.fetch_stats()?.num_keys >= 1, "fetch_stats");
     step(15, !app.check_blacklist(), "check_blacklist");
+    step(16, app.tamper("hook", "smoke")?.action == "continue", "tamper");
 
     let mut other = Warden::new(&app_id, &public_key, "1.0", &api_url)?;
     other.hwid = "smoke-hwid-machine-b".into();

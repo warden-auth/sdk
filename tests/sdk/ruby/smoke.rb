@@ -39,6 +39,7 @@ step(12, true, "log")
 step(13, app.fetch_online.include?(key), "fetch_online")
 step(14, app.fetch_stats.num_keys >= 1, "fetch_stats")
 step(15, app.check_blacklist == false, "check_blacklist")
+step(16, app.tamper("hook", "smoke")[:action] == "continue", "tamper")
 
 other = WardenAuth::Client.new(public_key: ENV.fetch("WARDEN_PUBLIC_KEY"), **cfg)
 other.hwid = "smoke-hwid-machine-b"

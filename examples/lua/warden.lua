@@ -15,7 +15,7 @@
 -- pass their own `http = function(url, body, headers) return status, headers, body end`.
 -- SHA-2, Ed25519 (a port of TweetNaCl's verifier) and JSON are implemented below.
 
-local M = { VERSION = "1.1.0" }
+local M = { VERSION = "1.2.0" }
 if _VERSION == "Lua 5.3" then math.randomseed(os.time(), math.floor(os.clock() * 1e6)) end -- 5.4 self-seeds
 local MAX_CLOCK_SKEW = 300 -- seconds
 
@@ -558,7 +558,7 @@ function M.new(opts)
   return setmetatable({
     app_id = opts.app_id,
     version = opts.version or "1.0",
-    api_url = (opts.api_url or "http://localhost:3000/api/v1"):gsub("/+$", ""),
+    api_url = (opts.api_url or "https://wardenauth.dev/api/v1"):gsub("/+$", ""),
     public_key = key,
     http = opts.http or default_http,
     hwid = M.hardware_id(),  -- may be overridden before init()
@@ -706,6 +706,16 @@ function Client:log(message)
 end
 
 function Client:ban(reason) self:_request("ban", { reason = reason or "" }) end
+
+-- Report tampering your program detected. kind: "debugger", "tool", "hook" or "modified"; detail
+-- names what was found (e.g. "x64dbg.exe"). Returns { action, message }: follow the action,
+-- "continue", "refuse" (stop, and show message) or "banned", per the app's tamper setting.
+function Client:tamper(kind, detail)
+  local data = self:_request("tamper", { kind = kind, detail = detail or "", hwid = self.hwid })
+  local action = str(data.action)
+  if action == nil or action == "" then action = "continue" end
+  return { action = action, message = str(data.message) or "" }
+end
 
 function Client:fetch_online()
   local names = {}

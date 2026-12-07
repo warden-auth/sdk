@@ -1,6 +1,6 @@
 {
   "name": "warden-auth",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "Client SDK for the Warden licensing and authentication platform. Zero dependencies; Node 20+ and modern browsers.",
   "type": "module",
   "main": "./index.js",

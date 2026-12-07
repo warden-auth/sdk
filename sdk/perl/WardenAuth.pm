@@ -24,7 +24,7 @@ use HTTP::Tiny;
 use JSON::PP;
 use Sys::Hostname qw(hostname);
 
-our $VERSION = '1.1.0';
+our $VERSION = '1.2.0';
 use constant MAX_CLOCK_SKEW => 300;    # seconds
 
 my $JSON = JSON::PP->new->utf8->canonical;
@@ -44,7 +44,7 @@ sub new {
     my ($class, %args) = @_;
     my $key = $args{public_key} // '';
     _fail('Invalid public key. Copy it from the Warden dashboard.') unless $key =~ /\A[0-9a-fA-F]{64}\z/;
-    (my $url = $args{api_url} // 'http://localhost:3000/api/v1') =~ s{/+\z}{};
+    (my $url = $args{api_url} // 'https://wardenauth.dev/api/v1') =~ s{/+\z}{};
     return bless {
         app_id     => $args{app_id},
         version    => $args{version} // '1.0',
@@ -214,6 +214,15 @@ sub log {    ## no critic (ProhibitBuiltinHomonyms)
 }
 
 sub ban { my ($self, $reason) = @_; $self->_request('ban', reason => $reason // ''); return }
+
+# Report tampering your program detected. kind: debugger, tool, hook or modified; detail names what
+# was found (e.g. x64dbg.exe). Returns { action, message }: follow the action, continue, refuse
+# (stop, and show message) or banned, per the app's tamper setting.
+sub tamper {
+    my ($self, $kind, $detail) = @_;
+    my $data = $self->_request('tamper', kind => $kind, detail => $detail // '', hwid => $self->{hwid});
+    return { action => ($data->{action} || 'continue'), message => ($data->{message} // '') };
+}
 
 sub fetch_online { my $self = shift; return [ map { $_->{credential} } @{ $self->_request('fetchonline')->{users} || [] } ] }
 

@@ -22,7 +22,7 @@ require "socket"
 require "uri"
 
 module WardenAuth
-  VERSION = "1.1.0"
+  VERSION = "1.2.0"
   MAX_CLOCK_SKEW = 300 # seconds
   # DER prefix that wraps a raw 32-byte Ed25519 key into an X.509 SubjectPublicKeyInfo.
   ED25519_SPKI_PREFIX = ["302a300506032b6570032100"].pack("H*")
@@ -49,7 +49,7 @@ module WardenAuth
     attr_reader :headers
     attr_reader :session_id, :user, :app_info
 
-    def initialize(app_id:, public_key:, version: "1.0", api_url: "http://localhost:3000/api/v1")
+    def initialize(app_id:, public_key:, version: "1.0", api_url: "https://wardenauth.dev/api/v1")
       raise Error, "Invalid public key. Copy it from the Warden dashboard." unless public_key.is_a?(String) && public_key.match?(/\A\h{64}\z/)
 
       @app_id = app_id
@@ -147,6 +147,15 @@ module WardenAuth
     def ban(reason = "")
       request("ban", reason: reason)
       nil
+    end
+
+    # Report tampering your program detected. kind is "debugger", "tool", "hook" or "modified";
+    # detail names what was found (e.g. "x64dbg.exe"). Returns { action:, message: }: follow the
+    # action, "continue", "refuse" (stop, and show message) or "banned", per the app's tamper setting.
+    def tamper(kind, detail = "")
+      data = request("tamper", kind: kind, detail: detail, hwid: @hwid)
+      action = data["action"].to_s
+      { action: action.empty? ? "continue" : action, message: data["message"].to_s }
     end
 
     def fetch_online
