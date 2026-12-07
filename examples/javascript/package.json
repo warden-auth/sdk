@@ -1,0 +1,7 @@
+{
+  "name": "warden-javascript-example",
+  "private": true,
+  "type": "module",
+  "scripts": { "start": "node main.js" },
+  "engines": { "node": ">=20" }
+}

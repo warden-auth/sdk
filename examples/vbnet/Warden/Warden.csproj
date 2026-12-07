@@ -1,0 +1,8 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The Warden SDK (WardenClient.cs) as a small C# library the VB.NET app references. -->
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <RootNamespace>Warden</RootNamespace>
+  </PropertyGroup>
+</Project>

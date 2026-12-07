@@ -1,0 +1,9 @@
+[package]
+name = "smoke"
+version = "0.0.0"
+edition = "2021"
+publish = false
+default-run = "smoke"
+
+[dependencies]
+warden-auth = { path = "../../../sdk/rust" }

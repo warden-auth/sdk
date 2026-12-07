@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    WardenClient.cs targets .NET Standard 2.0 / C# 7.3, so this one project (or the file on its own)
+    works from .NET 8+, .NET Framework 4.7.2+, Unity, and VB.NET via a project reference.
+  -->
+  <PropertyGroup>
+    <TargetFramework>netstandard2.0</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>Warden</RootNamespace>
+    <PackageId>Warden.Client</PackageId>
+    <Version>1.1.0</Version>
+    <Description>Client SDK for the Warden licensing and authentication platform. No dependencies.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Part of Windows .NET Framework / .NET / Unity; plain netstandard needs it to compile. -->
+    <PackageReference Include="Microsoft.Win32.Registry" Version="5.0.0" />
+  </ItemGroup>
+</Project>

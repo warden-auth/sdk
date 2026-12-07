@@ -1,0 +1,25 @@
+# SDK conformance cases (sdk/PROTOCOL.md §3-4). One per line: <case> <expect>
+#   ok      init() must succeed, and the session id must be "conformance-session"
+#   error   init() must fail (any message)
+#   <word>  init() must fail with a message containing <word> (case-insensitive)
+# The case name is sent as app_id; tests/sdk/run_conformance.py's mock server answers accordingly.
+# After any failure the SDK must still have no session.
+
+ok                       ok
+ok-unicode               ok
+tampered-body            signature
+wrong-key                signature
+signature-not-hex        signature
+signature-too-short      signature
+signature-s-not-reduced  signature
+missing-timestamp        error
+missing-signature        error
+stale-timestamp          timestamp
+future-timestamp         timestamp
+nonce-mismatch           nonce
+nonce-missing            nonce
+unsigned-error           found
+signed-failure           blacklisted
+signed-500               internal
+signed-not-json          error
+success-not-boolean      error

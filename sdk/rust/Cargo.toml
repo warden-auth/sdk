@@ -1,0 +1,17 @@
+[package]
+name = "warden-auth"
+version = "1.2.0"
+edition = "2021"
+rust-version = "1.71"
+description = "Client SDK for the Warden licensing and authentication platform."
+license = "MIT"
+
+[lib]
+name = "warden"
+path = "src/warden.rs"
+
+[dependencies]
+ed25519-dalek = "2"
+serde_json = "1"
+sha2 = "0.10"
+ureq = "3"

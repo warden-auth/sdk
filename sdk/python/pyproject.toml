@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+# Distinct from the unrelated "warden" package on PyPI, which would otherwise shadow this one.
+name = "warden-auth"
+version = "1.1.0"
+description = "Client SDK for the Warden licensing and authentication platform."
+readme = "README.md"
+requires-python = ">=3.9"
+# No dependencies: networking and Ed25519 verification use only the standard library.
+dependencies = []
+
+[project.optional-dependencies]
+# Optional: faster signature checks via the `cryptography` package.
+fast = ["cryptography>=42"]
+
+[tool.setuptools]
+packages = ["warden_auth"]

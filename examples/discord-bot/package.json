@@ -1,0 +1,17 @@
+{
+  "name": "warden-discord-bot",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Manage Warden license keys from Discord with slash commands.",
+  "scripts": {
+    "register": "node --env-file=.env register-commands.mjs",
+    "start": "node --env-file=.env bot.mjs"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "discord.js": "^14.21.0"
+  }
+}
